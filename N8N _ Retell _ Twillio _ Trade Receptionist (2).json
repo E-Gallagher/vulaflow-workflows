@@ -1,0 +1,1831 @@
+{
+  "name": "N8N / Retell / Twillio / Trade Receptionist",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "e5563a13-1323-4109-ae88-5e87b8d48d3c",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        48,
+        1952
+      ],
+      "id": "0d4974f0-89e1-428b-9233-42c41b00ea87",
+      "name": "Log Emergency",
+      "webhookId": "e5563a13-1323-4109-ae88-5e87b8d48d3c",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "9dfc3c1d-9d99-4041-9cae-3a60cc86652d",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        48,
+        624
+      ],
+      "id": "dd9451bd-942f-4cd7-8fe8-e68844b2793b",
+      "name": "Job Creation",
+      "webhookId": "9dfc3c1d-9d99-4041-9cae-3a60cc86652d",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "56d89e8d-66c3-42bb-ae33-2c78e5d10caa",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        48,
+        1264
+      ],
+      "id": "c68ae5c1-5979-416c-b3bf-a67228be954f",
+      "name": "Log Inquiry",
+      "webhookId": "56d89e8d-66c3-42bb-ae33-2c78e5d10caa",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E",
+          "mode": "list",
+          "cachedResultName": "Vulaflow Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Main_log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Call ID": "={{ $json.body.call_id }}",
+            "Date": "={{ $now }}",
+            "Name": "={{ $json.body.customer_name }}",
+            "Phone": "={{ $json.body.from_number }}",
+            "Issue ": "={{ $json.body.issue }}",
+            "Address": "={{ $json.body.address }}",
+            "Urgency": "={{ $json.body.support_type}}",
+            "Email": "={{ $json.body.email }}"
+          },
+          "matchingColumns": [
+            "phone_number"
+          ],
+          "schema": [
+            {
+              "id": "Call ID",
+              "displayName": "Call ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Issue ",
+              "displayName": "Issue ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        272,
+        624
+      ],
+      "id": "b8ff2caa-ba24-4cdc-a1a2-f2ea02594815",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y0e6kiNLG9QsyfH0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E",
+          "mode": "list",
+          "cachedResultName": "Vulaflow Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 381756965,
+          "mode": "list",
+          "cachedResultName": "Emergency",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit#gid=381756965"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Call ID": "={{ $json.body.call_id }}",
+            "Date": "={{ $now }}",
+            "Name": "={{ $json.body.customer_name }}",
+            "Phone": "={{ $json.body.from_number }}",
+            "Email": "={{ $json.body.email }}",
+            "Issue ": "={{ $json.body.issue }}",
+            "Address": "={{ $json.body.address }}",
+            "Urgency": "={{ $json.body.support_type }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Call ID",
+              "displayName": "Call ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Issue ",
+              "displayName": "Issue ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        272,
+        1952
+      ],
+      "id": "93b617b7-8549-41e9-9edc-774c45fe46d5",
+      "name": "Append row in Emergency",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y0e6kiNLG9QsyfH0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E",
+          "mode": "list",
+          "cachedResultName": "Vulaflow Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 817759537,
+          "mode": "list",
+          "cachedResultName": "Inquiry",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit#gid=817759537"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Call ID": "={{ $json.body.call_id }}",
+            "Date": "={{ $now }}",
+            "Name": "={{ $json.body.customer_name }}",
+            "Phone": "={{ $json.body.from_number }}",
+            "Email": "={{ $json.body.email }}",
+            "Issue ": "={{ $json.body.issue }}",
+            "Address": "={{ $json.body.address }}",
+            "Urgency": "={{ $json.body.support_type }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Call ID",
+              "displayName": "Call ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Issue ",
+              "displayName": "Issue ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        272,
+        1264
+      ],
+      "id": "416eb9c9-f5ee-4483-b5f3-02721ab2dcb9",
+      "name": "Append row in Inquiry",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y0e6kiNLG9QsyfH0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "881e3b34-7867-473a-a819-bc56c662a3af",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -16,
+        144
+      ],
+      "id": "17306c3b-39f0-4c90-b8eb-e7357d82edbd",
+      "name": "Job Query by Phone",
+      "webhookId": "881e3b34-7867-473a-a819-bc56c662a3af"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E",
+          "mode": "list",
+          "cachedResultName": "Emergency",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Main_log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Phone",
+              "lookupValue": "={{ $json.body.from_number}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        208,
+        144
+      ],
+      "id": "813efa3d-ecdb-4c17-8025-a7b68a87b763",
+      "name": "Get row",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y0e6kiNLG9QsyfH0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+14477587785",
+        "to": "={{ $json.output.phone_number }}",
+        "message": "={{ $json.output.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        848,
+        624
+      ],
+      "id": "b447e351-75cf-4a6d-b047-7b4976f137a8",
+      "name": "Send an SMS/MMS/WhatsApp message",
+      "credentials": {
+        "twilioApi": {
+          "id": "tnMQ6T5wX5uoMjN4",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "admin@vulaflow.co.za",
+        "subject": "[Inflate] New inquiry",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        848,
+        1264
+      ],
+      "id": "8867b97a-6d87-4eae-b9b2-bdd4cd612dd0",
+      "name": "Send a message",
+      "webhookId": "036e7c1e-11ac-4635-a8a2-1a5614bbd821",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "t5LGjGeFg5ZiReup",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Define the wrap-up HTML email content with styles, without any leading sentences. Make sure that the response is in a valid HTML format, start with <!DOCTYPE html>, without any wrapper (e.g. \\`\\`\\` or \\`\\`\\`html).\n\nFull name: {{ $json[\"Full name\"] }}\nPhone number: {{ $json[\"Phone number\"] }}\nLocation: {{ $json.Location }}\nInquiry: {{ $json[\"Inquiry details\"] }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        512,
+        1264
+      ],
+      "id": "9ecc7e45-96b4-4793-ba90-64a60006d7a8",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Define the SMS message to wrap up the appointment, make sure to return the content of the message only, don't return the leading sentence.\n\nFull name: {{ $json[\"Full name\"] }}\nPhone number: {{ $json[\"Phone number\"] }}\nLocation: {{ $json.Location }}\nBooked time: {{ $json[\"Preferred time\"] }}\nService type: {{ $json[\"Service type\"] }}\nAppointment booked? or booked link: {{ $json[\"Appointment booked?\"] }}",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        512,
+        624
+      ],
+      "id": "d8c140de-8921-4a13-8e3e-07de7542c9ee",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "content": "## Get Jobs by phone number\nUse to find appointments before booking another one",
+        "height": 300,
+        "width": 520
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        48
+      ],
+      "id": "91973754-4809-431c-b419-0ef6ecd53916",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Log the emergency case\nAfter logging the emergency to the sheet, send an email to the business. \n",
+        "height": 540,
+        "width": 1840
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        1808
+      ],
+      "id": "4cb7be1b-82bc-4886-bbdc-4b4ba66bc0f8",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Log the inquiry\nAfter appending the inquiry to the sheet, send an email to the business.\n\n",
+        "height": 556,
+        "width": 1240
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        1120
+      ],
+      "id": "ac744a1b-17e0-4337-9234-fbbc03568762",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Create a new job\nAfter creating a new job, send an SMS message to confirm the appointment.\n\n",
+        "height": 540,
+        "width": 1240
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        464
+      ],
+      "id": "6132140e-44bc-41d3-b2ae-33ee6ac7e32a",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "sendTo": "brendan@inflate.agency",
+        "subject": "[Inflate] Emergency case",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1488,
+        1952
+      ],
+      "id": "3b1e4ad0-7778-4592-9378-4b320c808fab",
+      "name": "Send a message1",
+      "webhookId": "036e7c1e-11ac-4635-a8a2-1a5614bbd821",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "t5LGjGeFg5ZiReup",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Define the SMS message for an emergency report, make sure to return the content of the message only, don't return the leading sentence.\n\nFull name: {{ $json[\"Full name\"] }}\nPhone number: {{ $json[\"Phone number\"] }}\nLocation: {{ $json.Location }}\nEmergency details: {{ $json[\"Emergency details\"] }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        512,
+        1952
+      ],
+      "id": "878a5417-8133-449f-8a98-d71756729396",
+      "name": "AI Agent2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Define the HTML email content with styles, without any leading sentences for that message. Make sure that the response is in a valid HTML format, start with <!DOCTYPE html>, without any wrapper (e.g. \\`\\`\\` or \\`\\`\\`html)\n\n\nFull name: {{ $('Append row in Emergency').item.json[\"Full name\"] }}\nPhone number: {{ $('Append row in Emergency').item.json[\"Phone number\"] }}\nLocation: {{ $('Append row in Emergency').item.json.Location }}\nEmergency details: {{ $('Append row in Emergency').item.json[\"Emergency details\"] }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1136,
+        1952
+      ],
+      "id": "6ce37ad7-dbdc-43df-999d-d35c87d81a44",
+      "name": "AI Agent3"
+    },
+    {
+      "parameters": {
+        "content": "## Post-call analysis to cover missing actions\nAnalyze the transcript, and determine to log or create a job if missing, always looks for the information first.",
+        "height": 540,
+        "width": 1840
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        2528
+      ],
+      "id": "37d24579-e4bd-410c-ac83-181721aaeb41",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "promptType": "=define",
+        "text": "=You are a data logging agent. Log this call to Google Sheets.\n\nCustomer Name: {{ $json.customer_name }}\nPhone: {{ $json.phone }}\nEmail: {{ $json.email }}\nAddress: {{ $json.address }}\nSupport Type: {{ $json.support_type }}\nCall Summary: {{ $json.call_summary }}\nCall ID: {{ $json.call_id }}\nDate: {{ $json.call_date }}\nIssue: {{ $json.issue }}\nUrgency: {{ $json.urgency }}\nIssue Details: {{ $json.issue_details }}\n\nInstructions:\n1. Check for duplicates using Get tools first\n2. Always log to Main_log\n3. If Support Type is Emergency also log to Emergency sheet\n4. If Support Type is Inquiry also log to Inquiry sheet\n\nIMPORTANT: Always log to Main_log first using the \"Append or update row in Jobs\" tool. This is mandatory for every single call without exception. Then additionally log to Emergency or Inquiry sheet based on urgency type.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        784,
+        2656
+      ],
+      "id": "1f7100db-a8b5-44a0-b9bf-90829dc4f12b",
+      "name": "AI Agent4"
+    },
+    {
+      "parameters": {
+        "from": "+14477587785",
+        "to": "={{ $json.output.phone_number }}",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        896,
+        1952
+      ],
+      "id": "fec4fa2b-6d99-489e-826f-eb7ae2408071",
+      "name": "Send an SMS message",
+      "credentials": {
+        "twilioApi": {
+          "id": "tnMQ6T5wX5uoMjN4",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "596d4180-8295-497c-84f9-4481ed0ab8d3",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        48,
+        2656
+      ],
+      "id": "5bffccc9-0c55-4fb6-a6b4-2181aa480bdf",
+      "name": "Post-call Analysis",
+      "webhookId": "596d4180-8295-497c-84f9-4481ed0ab8d3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1450777b-94c8-4081-bd89-5d2c28e77957",
+              "leftValue": "={{ $json.body.event }}",
+              "rightValue": "call_analyzed",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        272,
+        2656
+      ],
+      "id": "a21dbd85-7771-42a9-8fc3-a8f51fbaef8b",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E",
+          "mode": "list",
+          "cachedResultName": "Vulaflow Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 381756965,
+          "mode": "list",
+          "cachedResultName": "Emergency",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit#gid=381756965"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1376,
+        2864
+      ],
+      "id": "4955861e-df38-4024-990c-9db6b05cdda4",
+      "name": "Get emergency list",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y0e6kiNLG9QsyfH0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E",
+          "mode": "list",
+          "cachedResultName": "Vulaflow Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 817759537,
+          "mode": "list",
+          "cachedResultName": "Inquiry",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit#gid=817759537"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1536,
+        2864
+      ],
+      "id": "33a676f3-10d5-4cee-80f0-e000d491ca33",
+      "name": "Get inquiry list",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y0e6kiNLG9QsyfH0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E",
+          "mode": "list",
+          "cachedResultName": "Vulaflow Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Main_log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Email",
+              "lookupValue": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('values0_Value', ``, 'string') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1216,
+        2864
+      ],
+      "id": "365f9a14-3eb5-481a-a152-3754daf821bb",
+      "name": "Get jobs by email",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y0e6kiNLG9QsyfH0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E",
+          "mode": "list",
+          "cachedResultName": "Vulaflow Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 817759537,
+          "mode": "list",
+          "cachedResultName": "Inquiry",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit#gid=817759537"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "Phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone', ``, 'string') }}",
+            "Address": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Address', ``, 'string') }}",
+            "Issue ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Issue_', ``, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', ``, 'string') }}",
+            "Urgency": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Urgency', ``, 'string') }}",
+            "Call ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Call_ID', ``, 'string') }}",
+            "Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Date', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Call ID",
+              "displayName": "Call ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Issue ",
+              "displayName": "Issue ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1056,
+        2864
+      ],
+      "id": "e8946d9d-6892-425c-933b-178dab72a9c0",
+      "name": "Append row in Inquiry2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y0e6kiNLG9QsyfH0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E",
+          "mode": "list",
+          "cachedResultName": "Vulaflow Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 381756965,
+          "mode": "list",
+          "cachedResultName": "Emergency",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit#gid=381756965"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone', ``, 'string') }}",
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "Issue ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Issue_', ``, 'string') }}",
+            "Address": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Address', ``, 'string') }}",
+            "Call ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Call_ID', ``, 'string') }}",
+            "Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Date', ``, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', ``, 'string') }}",
+            "Urgency": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Urgency', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Call ID",
+              "displayName": "Call ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Issue ",
+              "displayName": "Issue ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        2864
+      ],
+      "id": "255fba2d-a807-41eb-8d81-5e3976ef3a63",
+      "name": "Append row in Emergency1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y0e6kiNLG9QsyfH0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E",
+          "mode": "list",
+          "cachedResultName": "Vulaflow Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Main_log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1j8uwHg1TgLtY7jdniLP7Q6M6qX_Rp1t-wxTgvQE2-2E/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Call ID": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Call_ID', ``, 'string') }}",
+            "Date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Date', ``, 'string') }}",
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "Phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Phone', ``, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email__using_to_match_', ``, 'string') }}",
+            "Issue ": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Issue_', ``, 'string') }}",
+            "Address": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Address', ``, 'string') }}",
+            "Urgency": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Urgency', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Call ID"
+          ],
+          "schema": [
+            {
+              "id": "Call ID",
+              "displayName": "Call ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Issue ",
+              "displayName": "Issue ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Address",
+              "displayName": "Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Urgency",
+              "displayName": "Urgency",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        2864
+      ],
+      "id": "8a37b7a0-5af4-4823-9017-b69815e119c9",
+      "name": "Append or update row in Jobs",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Y0e6kiNLG9QsyfH0",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        576,
+        2864
+      ],
+      "id": "8df5180b-bd43-4bae-b8d8-bc90ad20f5fd",
+      "name": "Anthropic Chat Model",
+      "credentials": {
+        "anthropicApi": {
+          "id": "02wF6XOG9GU3c1BN",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        512,
+        2160
+      ],
+      "id": "370d44c5-0c02-4eaa-9b00-173b100e088f",
+      "name": "Anthropic Chat Model1",
+      "credentials": {
+        "anthropicApi": {
+          "id": "02wF6XOG9GU3c1BN",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        1136,
+        2160
+      ],
+      "id": "5d6782dd-3a38-4876-9dd9-e20047ceb9d9",
+      "name": "Anthropic Chat Model2",
+      "credentials": {
+        "anthropicApi": {
+          "id": "02wF6XOG9GU3c1BN",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        512,
+        1456
+      ],
+      "id": "a005327e-0de3-47d7-b6e4-33334c8d79f5",
+      "name": "Anthropic Chat Model3",
+      "credentials": {
+        "anthropicApi": {
+          "id": "02wF6XOG9GU3c1BN",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-haiku-4-5-20251001",
+          "mode": "list",
+          "cachedResultName": "Claude Haiku 4.5"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        480,
+        848
+      ],
+      "id": "e48642f9-c76b-4f7f-92bf-9ef81004be37",
+      "name": "Anthropic Chat Model4",
+      "credentials": {
+        "anthropicApi": {
+          "id": "02wF6XOG9GU3c1BN",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cb76973d-c5b4-48c6-9e39-393e7d07d2ae",
+              "name": "customer_name",
+              "value": "={{ $json.body.call.call_analysis.custom_analysis_data.customer_name }}",
+              "type": "string"
+            },
+            {
+              "id": "a78616e1-4c68-4983-88f7-36184cbfd677",
+              "name": "phone",
+              "value": "={{ $json.body.call.from_number }}",
+              "type": "string"
+            },
+            {
+              "id": "676b9d9c-c9f6-4274-b894-b406dc3df005",
+              "name": "address",
+              "value": "={{ $json.body.call.call_analysis.custom_analysis_data.address }}",
+              "type": "string"
+            },
+            {
+              "id": "125b47d2-10fd-4250-acb5-f456c4948369",
+              "name": "support_type",
+              "value": "={{ $json.body.call.call_analysis.custom_analysis_data.support_type }}",
+              "type": "string"
+            },
+            {
+              "id": "abcf227e-265e-416a-9118-75ec8f6a0483",
+              "name": "call_summary",
+              "value": "={{ $json.body.call.call_analysis.call_summary }}",
+              "type": "string"
+            },
+            {
+              "id": "98d2260a-f116-487a-833a-5b18b76e2174",
+              "name": "call_id",
+              "value": "={{ $json.body.call.call_id }}",
+              "type": "string"
+            },
+            {
+              "id": "d4258413-48c0-423d-942a-83d63d76f18d",
+              "name": "call_date",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "9d97ca90-ab11-4c92-9e52-9ae93b26113a",
+              "name": "issue",
+              "value": "={{ $json.body.call.call_analysis.custom_analysis_data.issue }}",
+              "type": "string"
+            },
+            {
+              "id": "487289fc-b18e-4b7c-a0c4-68b9f9bd64c1",
+              "name": "urgency",
+              "value": "={{ $json.body.call.call_analysis.custom_analysis_data.support_type }}",
+              "type": "string"
+            },
+            {
+              "id": "012815e6-9e3c-4784-bd4e-e00368556dfa",
+              "name": "plumber_number",
+              "value": "+27XXXXXXXXX",
+              "type": "string"
+            },
+            {
+              "id": "f9e8ad97-33af-4119-8c17-b0c1a44381a7",
+              "name": "issue_details",
+              "value": "={{ $json.body.call.call_analysis.custom_analysis_data.issue_details }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        2656
+      ],
+      "id": "bf5b12f3-15f6-43da-be3d-a2cf140bda53",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "from": "+14477587785",
+        "to": "={{ $('Edit Fields').first().json.phone }}",
+        "message": "=New lead - {{ $('Edit Fields').item.json.customer_name }} Phone: {{ $('Edit Fields').item.json.phone }} Address: {{ $('Edit Fields').item.json.address }} Issue: {{ $('Edit Fields').item.json.issue }} Urgency: {{ $('Edit Fields').item.json.urgency }}  For further communication contact client directly on the number above.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        2656
+      ],
+      "id": "13e32f82-f84b-4106-b9a2-af73bd2e3a37",
+      "name": "Send an SMS/MMS/WhatsApp message1",
+      "credentials": {
+        "twilioApi": {
+          "id": "tnMQ6T5wX5uoMjN4",
+          "name": "Twilio account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Job Creation": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Emergency": {
+      "main": [
+        [
+          {
+            "node": "Append row in Emergency",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Inquiry": {
+      "main": [
+        [
+          {
+            "node": "Append row in Inquiry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job Query by Phone": {
+      "main": [
+        [
+          {
+            "node": "Get row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in Inquiry": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent2": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in Emergency": {
+      "main": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent3": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an SMS message": {
+      "main": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post-call Analysis": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get emergency list": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get inquiry list": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get jobs by email": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in Inquiry2": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in Emergency1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in Jobs": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent3",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent4": {
+      "main": [
+        [
+          {
+            "node": "Send an SMS/MMS/WhatsApp message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "415c5b77-2615-4961-a80f-1af475181845",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d3ac37aeb170bfc711442a419e16eee8728adfe48aa8c4625c40424f9779b5f4"
+  },
+  "id": "j48I0gvX7tsPv5px",
+  "tags": []
+}
