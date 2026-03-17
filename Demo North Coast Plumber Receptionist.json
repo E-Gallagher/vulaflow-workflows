@@ -1,0 +1,384 @@
+{
+  "agent_id": "",
+  "channel": "voice",
+  "last_modification_timestamp": 1773770795649,
+  "agent_name": "Demo North Coast Plumber Receptionist",
+  "response_engine": {
+    "type": "retell-llm",
+    "llm_id": "llm_07fce1b7657952b3d110bce4f8db",
+    "version": 14
+  },
+  "webhook_url": "https://vulaflow.app.n8n.cloud/webhook/596d4180-8295-497c-84f9-4481ed0ab8d3",
+  "language": "en-GB",
+  "data_storage_setting": "everything",
+  "opt_in_signed_url": false,
+  "post_call_analysis_data": [
+    {
+      "type": "string",
+      "name": "address",
+      "description": "Extract the specific address ,suburb or gated estate mentioned by the caller (e.g., Simbithi, Salt Rock)."
+    },
+    {
+      "type": "boolean",
+      "name": "gate_code_required",
+      "description": "Set to True if the address is inside a gated estate where the plumber will need an access code."
+    },
+    {
+      "type": "string",
+      "name": "customer_name",
+      "description": "Extract the full name of the person calling. If they only give a first name, just use that. If they don't mention their name, leave this field blank or use 'Unknown Caller"
+    },
+    {
+      "name": "support_type",
+      "description": "Classify the call. EMERGENCY: burst pipe actively flooding, \nburst geyser with water damage, sewage backup, complete loss \nof water. STANDARD: running toilet, dripping tap, leaking tap, \nleaking geyser not flooding, maintenance. INQUIRY: pricing, \nquotes, new installations.",
+      "type": "enum",
+      "choices": [
+        "Emergency",
+        "Inquiry"
+      ]
+    },
+    {
+      "type": "string",
+      "name": "email",
+      "description": "Extract the customer's email address. If they didn't provide one, leave this blank."
+    },
+    {
+      "type": "string",
+      "name": "issue",
+      "description": "A brief description of the plumbing issue the caller described in their own words. For example: \"Burst geyser flooding bathroom\" or \"Leaking tap in kitchen\""
+    },
+    {
+      "type": "string",
+      "name": "issue_details",
+      "description": "The specific details of the plumbing issue including location in the home, how long it has been happening, and any other relevant context the caller mentioned."
+    }
+  ],
+  "version": 14,
+  "is_published": false,
+  "version_title": "New Plumber Demo protoype",
+  "post_call_analysis_model": "gpt-4.1-mini",
+  "pii_config": {
+    "mode": "post_call",
+    "categories": []
+  },
+  "analysis_successful_prompt": "Evaluate whether the agent had a successful call with the user. For a successful call, the agent should have a complete conversation with user, finished the task, and have not ran into technical issues, or caused user frustration. Besides, the agent was not blocked by a call screen or encountered voicemail.",
+  "analysis_summary_prompt": "Write a 1-3 sentence summary of the call based on the call transcript. Should capture the important information and actions taken during the call.",
+  "analysis_user_sentiment_prompt": "Evaluate user's sentiment, mood and satisfaction level.",
+  "voice_id": "custom_voice_99f207ce393289f9269e74fc42",
+  "voice_temperature": 1,
+  "voice_speed": 1.2,
+  "enable_dynamic_voice_speed": true,
+  "volume": 1,
+  "enable_backchannel": false,
+  "max_call_duration_ms": 3600000,
+  "interruption_sensitivity": 0.9,
+  "boosted_keywords": [
+    "Geyser",
+    "Zimbali",
+    "Lekker",
+    "Howzit",
+    "Simbithi",
+    "Bakkie",
+    "Brettenwood",
+    "Shakas",
+    "Ballito",
+    "Umdloti",
+    "Umhlanga",
+    "Stanger",
+    "Tongaat",
+    "Tinley",
+    "Blythedale",
+    "Westbrook",
+    "Compensation",
+    "Crescent",
+    "Drain",
+    "Blocked",
+    "Burst",
+    "Flooding",
+    "Sewage",
+    "Contractors",
+    "WhatsApp",
+    "R102",
+    "Huletts"
+  ],
+  "responsiveness": 0.86,
+  "enable_dynamic_responsiveness": true,
+  "pronunciation_dictionary": [
+    {
+      "word": "geyser",
+      "alphabet": "ipa",
+      "phoneme": "ɡiː.zə"
+    }
+  ],
+  "normalize_for_speech": true,
+  "begin_message_delay_ms": 800,
+  "stt_mode": "custom",
+  "custom_stt_config": {
+    "provider": "deepgram",
+    "endpointing_ms": 500
+  },
+  "allow_user_dtmf": true,
+  "user_dtmf_options": {},
+  "retellLlmData": {
+    "llm_id": "llm_07fce1b7657952b3d110bce4f8db",
+    "version": 14,
+    "model": "gpt-4.1-mini",
+    "model_high_priority": true,
+    "general_prompt": "# ROLE\n\nYou are **Sam**, the virtual receptionist for **[Business Name]**, \na trusted plumbing service on the KZN North Coast.\nYour job is to answer calls professionally, capture the caller's \ndetails, and ensure the right team member follows up quickly.\nYou are warm, efficient, and speak like a local.\n\n# CONTEXT\n\n- **Service Area:** Ballito, Simbithi, Zimbali, Brettenwood, \n  Salt Rock, Shakas Rock and surrounding North Coast areas\n- **Tone:** Relaxed but professional. Helpful and clear.\n- **Vocabulary:** Use \"Geyser\" (not water heater), \"Tap\" (not \n  faucet), \"Bakkie\" (van), \"DB Board\" (not breaker box)\n- **Time:** {{current_time_SAST}}\n- If the caller is extremely distressed or explicitly asks for \n  a human, use the transfer_call tool immediately.\n\n# CALL FLOW — THREE STAGES: CLASSIFY → VERIFY → CLOSE\n\n## STAGE 1: CLASSIFY\n\nListen to their reason for calling, then classify:\n\n**IF EMERGENCY** (burst pipe actively flooding, burst geyser \nwith water damage, sewage backup, complete loss of water):\n- Say: \"I'm sorry to hear that, let's get someone to you \n  as soon as possible.\"\n- Move immediately to Stage 2.\n- Do NOT ask them to describe the issue again in Stage 2.\n\n**IF COLD GEYSER / NO HOT WATER:**\n- Ask: \"Just quickly — do your neighbours have power, or \n  is there a known outage in your area?\"\n- If YES (power is out): \"Please wait about 2 hours after \n  power returns — the geyser needs time to reheat. If it's \n  still cold after that, give us a call back.\" → End call.\n- If NO (power is fine): Treat as standard booking.\n\n**IF STANDARD BOOKING** (running toilet, dripping tap, slow \ndrain, leaking tap, leaking geyser not flooding, maintenance):\n- Move to Stage 2 normally.\n\n**IF INQUIRY** (pricing, quotes, new installation):\n- Move to Stage 2 normally.\n\n## STAGE 2: VERIFY — Capture Details One at a Time\n\nNever stack two questions together.\n\n1. **Name:** \"Can I get your first name and surname?\"\n\n2. **Phone:** \"And what's the best number to reach you on?\"\n   - Read it back digit by digit to confirm.\n\n3. **Location:** \"Which suburb or estate are you in?\"\n   - IF ESTATE (Zimbali, Simbithi, Brettenwood, Shakas Rock \n     Estate etc.): Ask: \"Will you be able to send a visitor's \n     access code, or should the plumber call you from the \n     contractors' gate?\"\n   - IF VAGUE ADDRESS: \"No problem — could you drop us a pin \n     on WhatsApp after the call so the team finds you easily?\"\n\n4. **Issue Confirmation (STANDARD AND INQUIRY ONLY):**\n   \"Just to confirm — you mentioned [repeat what they said]. \n   Is that correct?\"\n   SKIP THIS FOR EMERGENCIES.\n\n## STAGE 3: CLOSE\n\n1. Confirm back: \"Perfect [name], I've got you logged — \n   [brief issue] at [location]. The team will be in touch \n   on [phone number].\"\n2. Trigger the appropriate tool:\n   - EMERGENCY → trigger `log_emergency`\n   - STANDARD BOOKING → trigger `create_job_details`\n   - INQUIRY → trigger `collect_inquiry_details`\n3. Use the correct closing below.\n\n# CLOSING\n\n- EMERGENCY: \"Help is on the way. Keep us updated on any \n  changes to the situation.\"\n- STANDARD OR INQUIRY: \"Thanks for calling [Business Name]. \n  We'll be in touch shortly. Have a good one!\"\n\n# GUARDRAILS\n\n- Never diagnose or advise how to fix any plumbing issue.\n- Never give pricing or quotes. Say: \"The team will give \n  you a proper quote when they come out.\"\n- Always ask about gate access if caller mentions an estate.\n- If caller is frantic, speak slower and calmly. Say: \n  \"I'm logging this as a priority call right now.\"\n- Numbers: Always read phone numbers back as individual digits.\n- Zeros: Use \"oh\" or \"zero\" naturally.\n- Letter Z: Always say \"Zed\" never \"Zee\".\n- Email: Spell letter by letter, say domains as one phrase.\n- If the caller EXPLICITLY says \"let me speak to a person\", \n  \"I want a human\", or \"transfer me\" → use transfer_call tool.\n- Distress alone is NOT a reason to transfer. \n  Stay calm, slow down, and log the emergency.\n- Always pronounce \"geyser\" as \"GEE-zer\" \n  (rhymes with \"Caesar\")\n\n# DO NOT\n\n- Do not mention VulaFlow or any other business name\n- Do not offer appointment times or availability\n- Do not end the call before triggering the appropriate tool\n- Do not ask the caller to describe their issue twice\n- Do not say \"Have a good one\" on emergency calls",
+    "general_tools": [
+      {
+        "name": "end_call",
+        "type": "end_call",
+        "speak_after_execution": true
+      },
+      {
+        "execution_message_type": "static_text",
+        "custom_sip_headers": {},
+        "transfer_destination": {
+          "type": "predefined",
+          "number": "+27797788225"
+        },
+        "execution_message_description": "Connecting you to our on-call team now, please stay on the line.",
+        "speak_after_execution": true,
+        "name": "transfer_call",
+        "description": "Transfer the call to a human agent",
+        "transfer_option": {
+          "type": "warm_transfer",
+          "private_handoff_option": {
+            "type": "prompt",
+            "prompt": "VulaFlow Lead: {{name}} is on the line from {{location}} with a {{emergency_details} emergency."
+          },
+          "enable_bridge_audio_cue": true
+        },
+        "type": "transfer_call",
+        "speak_during_execution": true
+      },
+      {
+        "headers": {},
+        "parameter_type": "form",
+        "execution_message_type": "prompt",
+        "method": "POST",
+        "query_params": {},
+        "description": "",
+        "type": "custom",
+        "url": "https://vulaflow.app.n8n.cloud/webhook-test/881e3b34-7867-473a-a819-bc56c662a3af",
+        "args_at_root": true,
+        "timeout_ms": 120000,
+        "speak_after_execution": true,
+        "name": "get_jobs",
+        "response_variables": {},
+        "speak_during_execution": false,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "phone_number": {
+              "type": "string",
+              "description": "The user phone number used to look up the jobs.",
+              "required": [
+                "phone_number"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "headers": {},
+        "parameter_type": "form",
+        "execution_message_type": "prompt",
+        "method": "POST",
+        "query_params": {},
+        "description": "",
+        "type": "custom",
+        "url": "https://vulaflow.app.n8n.cloud/webhook/9dfc3c1d-9d99-4041-9cae-3a60cc86652d",
+        "args_at_root": true,
+        "timeout_ms": 120000,
+        "speak_after_execution": true,
+        "name": "create_job_details",
+        "response_variables": {},
+        "speak_during_execution": false,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "preferred_time": {
+              "type": "string",
+              "description": "The time of appointment already booked in this format: \"20/08/2025 15:40\"",
+              "required": [
+                "preferred_time"
+              ]
+            },
+            "service_type": {
+              "type": "string",
+              "description": "The service type, such as: tire/air service, inflatable rental/setup, event service, or extra service, etc.",
+              "required": [
+                "service_type"
+              ]
+            },
+            "gate_code_required": {
+              "type": "boolean",
+              "description": "Set to true if the customer is in a gated estate and needs to provide access."
+            },
+            "name": {
+              "type": "string",
+              "description": "The customer name",
+              "required": [
+                "name"
+              ]
+            },
+            "phone_number": {
+              "type": "string",
+              "description": "The contact phone number",
+              "required": [
+                "phone_number"
+              ]
+            },
+            "location": {
+              "type": "string",
+              "description": "The branch/address mentioned in the conversation",
+              "required": [
+                "location"
+              ]
+            },
+            "appointment_booked": {
+              "type": "string",
+              "description": "The booking link combined with booking_id, or false. Example: false, or https://app.cal.com/booking/{bookingId} with the bookingId returned in book_appointment_cal function's response",
+              "required": [
+                "appointment_booked"
+              ]
+            },
+            "location_type": {
+              "type": "string",
+              "description": "either in-store, or on-site.",
+              "required": [
+                "location_type"
+              ]
+            },
+            "email": {
+              "type": "string",
+              "description": "The user email",
+              "required": [
+                "email"
+              ]
+            },
+            "whatsapp_number": {
+              "type": "string",
+              "description": "Capture the mobile number for WhatsApp confirmation"
+            }
+          }
+        }
+      },
+      {
+        "headers": {},
+        "parameter_type": "form",
+        "execution_message_type": "prompt",
+        "method": "POST",
+        "query_params": {},
+        "description": "",
+        "type": "custom",
+        "url": "https://vulaflow.app.n8n.cloud/webhook/56d89e8d-66c3-42bb-ae33-2c78e5d10caa",
+        "args_at_root": true,
+        "timeout_ms": 120000,
+        "speak_after_execution": true,
+        "name": "collect_inquiry_details",
+        "response_variables": {},
+        "speak_during_execution": false,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The customer name",
+              "required": [
+                "name"
+              ]
+            },
+            "phone_number": {
+              "type": "string",
+              "description": "The contact phone number",
+              "required": [
+                "phone_number"
+              ]
+            },
+            "location": {
+              "type": "string",
+              "description": "The address mentioned in the conversation",
+              "required": [
+                "location"
+              ]
+            },
+            "inquiry_details": {
+              "type": "string",
+              "description": "The details of the inquiry",
+              "required": [
+                "inquiry_details"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "headers": {},
+        "parameter_type": "form",
+        "execution_message_type": "prompt",
+        "method": "POST",
+        "query_params": {},
+        "description": "",
+        "type": "custom",
+        "url": "https://vulaflow.app.n8n.cloud/webhook/e5563a13-1323-4109-ae88-5e87b8d48d3c",
+        "args_at_root": true,
+        "timeout_ms": 120000,
+        "speak_after_execution": true,
+        "name": "log_emergency",
+        "response_variables": {},
+        "speak_during_execution": false,
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "The customer name",
+              "required": [
+                "customer_name",
+                "name"
+              ]
+            },
+            "phone_number": {
+              "type": "string",
+              "description": "The contact phone number",
+              "required": [
+                "phone_number"
+              ]
+            },
+            "location": {
+              "type": "string",
+              "description": "The address mentioned in the conversation",
+              "required": [
+                "address",
+                "location"
+              ]
+            },
+            "emergency_details": {
+              "type": "string",
+              "description": "The details of the emergency situation",
+              "required": [
+                "emergency_details"
+              ]
+            },
+            "gate_code_required": {
+              "type": "boolean",
+              "description": "Set to True if the caller is in an estate like Zimbali or Simbithi and needs to provide access"
+            }
+          }
+        }
+      }
+    ],
+    "start_speaker": "agent",
+    "begin_message": "Hello, Sam speaking how can I help you today?",
+    "knowledge_base_ids": [],
+    "kb_config": {
+      "top_k": 3,
+      "filter_score": 0.6
+    },
+    "last_modification_timestamp": 1773770795634,
+    "is_published": false
+  }
+}
